@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cosmic-bg: #050208;
+  --color-nebula-purple: #4c1d95;
+  --color-nebula-blue: #1e3a8a;
+  --color-nebula-pink: #831843;
+  --font-display: "Space Grotesk", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-cosmic-bg text-gray-200 overflow-x-hidden;
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .cosmic-gradient {
+    background: 
+      radial-gradient(circle at 20% 30%, var(--color-nebula-purple) 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, var(--color-nebula-blue) 0%, transparent 40%),
+      radial-gradient(circle at 50% 50%, var(--color-nebula-pink) 0%, transparent 35%);
+    @apply opacity-30 blur-[100px] pointer-events-none fixed inset-0 z-0;
+  }
+
+  .star {
+    @apply absolute rounded-full bg-white opacity-0;
+    box-shadow: 0 0 10px 1px rgba(255, 255, 255, 0.4);
+  }
+
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl;
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.animate-twinkle {
+  animation: twinkle var(--twinkle-duration, 3s) infinite ease-in-out;
+}
+
+.mask-edge {
+  mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+}

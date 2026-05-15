@@ -1,0 +1,8 @@
+{
+  "name": "Cosmic Odyssey",
+  "description": "An immersive cosmic universe experience with cinematic visuals, floating astronauts, and interactive celestial navigation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
